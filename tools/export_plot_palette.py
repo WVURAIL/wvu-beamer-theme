@@ -12,7 +12,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "styles/beamercolorthemewvu.sty"
-HEADER = "Generated from wvu_beamer_template/styles/beamercolorthemewvu.sty."
+HEADER = "Generated from wvu-beamer-theme/styles/beamercolorthemewvu.sty."
 
 SUPPORT = '''
 # White and black remain available for paper backgrounds and binary masks.
