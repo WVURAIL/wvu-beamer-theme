@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the Beamer palette for standalone scientific figure generators.
 
-Example: python tools/export_plot_palette.py --python ../dtv-rs/figsrc/wvu_palette.py
+Example: python tools/export_plot_palette.py --python ../pilotproxy/src/pilotproxy/wvu_palette.py
 Use --check to verify an existing copy without changing it.
 """
 

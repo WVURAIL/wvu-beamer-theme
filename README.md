@@ -3,7 +3,7 @@
 The WVU Beamer template is a theme for West Virginia University presentations,
 built on Maxime Chupin's Amurmaple theme. Slides are written with standard
 Beamer commands and Amurmaple's additional layouts, and the colors,
-Helvetica-compatible font, bullets, logos, and background patterns are applied
+Helvetica-compatible font, bullets, logos, and background pattern are applied
 by the theme.
 
 ## Start a presentation
@@ -27,11 +27,9 @@ or MiKTeX. Inkscape is needed for the automatic SVG conversion.
 | `examples/` | Individual guide sections and reusable slide layouts |
 | `beamerthemeWVU.sty`, `styles/` | Theme implementation and bundled artwork |
 | `latexmkrc` | Compiler settings and automatic SVG conversion |
-| `beamer-amurmaple-doc.pdf` | The original Amurmaple manual |
 
-The artwork is stored as SVG files in `styles/patterns/` and `styles/tags/`.
-These files are converted to PDF at compile time, so no PDF copies need to be
-prepared.
+The artwork is stored as SVG files in `styles/`. These files are converted to
+PDF at compile time, so no PDF copies need to be prepared.
 
 ## Write your slides
 
@@ -108,8 +106,8 @@ The WVU theme keeps the following Amurmaple commands and environments:
 frames. Without a `title` option, `\sepframe` uses the current section name. The
 closing slide reuses the title graphic.
 
-More examples are given in [the bundled Amurmaple manual](beamer-amurmaple-doc.pdf)
-and on [CTAN](https://ctan.org/pkg/beamerthemeamurmaple). The `WVU` theme loads
+More examples are given in the Amurmaple manual on
+[CTAN](https://ctan.org/pkg/beamerthemeamurmaple). The `WVU` theme loads
 Amurmaple itself and then applies the WVU styling, so only `\usetheme{WVU}` is
 needed.
 
@@ -137,9 +135,8 @@ The pattern and the navigation sidebar are turned off with this theme line:
 ```
 
 The default pattern is Topo - Solid (`topo-solid`, also accepted as `topo`), and
-`none` gives a plain panel. Both options are shown in the guide. The artwork
-folder holds `topo-blue.svg`, `topo-gold.svg`, and `topo-white.svg`, and the
-theme uses the white variant on its blue panels.
+`none` gives a plain panel. Both options are shown in the guide. The pattern is
+drawn from `styles/patterns/topo-white.svg` on the blue panels.
 
 The GWAC SVG is the default title and closing graphic. Its size is set in the
 preamble:
@@ -162,7 +159,7 @@ Amurmaple's `\mail`, `\webpage`, and `\collaboration` commands.
 The theme also adds WVU commands such as `\wvuheading{Heading}`, `\wvuarrow`,
 `\wvulocation{Place}`, `\wvupoi{Point of interest}`, and
 `\wvuqr[2.5cm]{https://example.org}{Paper and slides}`. The WVU extras section
-of the guide shows the patterns, tags, and QR code in context.
+of the guide shows the pattern, tags, and QR code in context.
 
 ## Build locally or on Overleaf
 
@@ -176,15 +173,13 @@ latexmk -lualatex -file-line-error -halt-on-error -interaction=nonstopmode main.
 latexmk -lualatex -file-line-error -halt-on-error -interaction=nonstopmode guide.tex
 ```
 
-The outputs are `main.pdf` and `guide.pdf`. The logos, tags, and topo patterns
+The outputs are `main.pdf` and `guide.pdf`. The logos, tags, and topo pattern
 are SVG files, which are converted to PDF through Inkscape by the `svg` package
 during compilation. The shell escape that this conversion needs is set in
 `latexmkrc`. A local build also needs the `inkscape` command on your PATH.
 
 The converted files in `svg-inkscape/` are a build cache and are not edited or
-distributed. The theme finds its own support files. For the older
-`\usepackage{amurmaplewvu}` entry point, `latexmkrc` also adds `styles/` to the
-TeX search path.
+distributed. The theme finds its own support files in `styles/`.
 
 Both documents are built by the **Build template** workflow in GitHub Actions,
 and the PDFs are uploaded as the **wvu-beamer-example** and **wvu-beamer-guide**
@@ -201,36 +196,29 @@ is kept in `guide.tex`.
 The brand references are WVU's
 [visual identity](https://scm.wvu.edu/brand/visual-identity/) and
 [Design System cheat sheet](https://designsystem.wvu.edu/utilities/cheat-sheet/).
-The artwork sources and their preparation are described in
-[the artwork notes](docs/ARTWORK.md). The color of each environment and the
-reasons for it are recorded in [the brand notes](docs/BRAND_NOTES.md).
+The artwork sources, and the color of each environment with the reasons for it,
+are listed in [the brand notes](docs/BRAND_NOTES.md).
 
 ## Colors in scientific figures
 
-`styles/beamercolorthemewvu.sty` is the palette source for the DTV papers,
-PilotProxy, RFIsher, and RadioFisher. Standalone Python or TeX copies are
-exported with:
+The figures of [PilotProxy](https://github.com/WVURAIL/pilotproxy) and
+[RFIsher](https://github.com/WVURAIL/RFIsher) use the colors in
+`styles/beamercolorthemewvu.sty`. Each of the two has a Python copy of the
+palette, which works without Beamer. This command writes the copy for
+PilotProxy, when both repositories are in the same folder:
 
 ```bash
-python3 tools/export_plot_palette.py --python ../dtv-rs/figsrc/wvu_palette.py
-python3 tools/export_plot_palette.py --tex ../dtv-rs/figsrc/wvu_palette.tex
+python3 tools/export_plot_palette.py --python ../pilotproxy/src/pilotproxy/wvu_palette.py
 ```
 
-With `--check`, each copy is compared with a fresh export of the palette
-source and left unchanged. Several `--python` and `--tex` paths can be given in
-one run. The copies need no Beamer installation, and the Python copy imports
-its plotting packages only when `sequential_cmap()` or `plot_rcparams()` is
-called.
+Use `--tex` in place of `--python` for a LaTeX copy. Add `--check` to compare an
+existing copy with the palette without changing it. RFIsher breaks some lines of
+its copy in other places, so `--check` reports a difference there although the
+colors are the same.
 
-In the Python copy, measurements are drawn in WVU Blue (`MEASURED`), and model
-curves and small labels in Old Gold (`MODEL`). Bright WVU Gold has too little
-contrast for small text on white, so it is used for fills and highlights.
-Further series take the other named WVU colors in the order of `SERIES`, with
-markers, line styles, or direct labels as a second cue.
-
-The blue intensity scale from `sequential_cmap()` has monotonically decreasing
-lightness and is meant for ordered values. Binary masks stay in grayscale, and a
-diverging or cyclic quantity is given a diverging or cyclic scale. Journal
-requirements and scientific readability take priority over the brand colors.
-Typography, figure dimensions, normalizations, and scientific inputs are set by
-each figure script and are independent of the palette.
+In the Python copy, `MEASURED` (WVU Blue) is meant for measurements, and `MODEL`
+(Old Gold) for model curves and small labels. Bright WVU Gold has too little
+contrast for small text on white, so keep it for fills and highlights. Take the
+colors of further series from `SERIES`, and tell them apart by markers, line
+styles, or labels as well. `sequential_cmap()` gives a blue scale for ordered
+values.

@@ -1,6 +1,6 @@
 # Brand notes for maintainers
 
-These notes record the template's design choices for maintainers. Presentation authors need no color configuration, since each environment shown in [the README](../README.md) and `guide.tex` takes its color from the theme.
+These notes record the template's design choices and the sources of its artwork for maintainers. Presentation authors need no color configuration, since each environment shown in [the README](../README.md) and `guide.tex` takes its color from the theme.
 
 The theme uses the WVU palette defined in `styles/beamercolorthemewvu.sty`. By default, alerts are Woodburn, information is Hemlock, and examples are Old Gold. Each box family has its own accent. Pale accents take Coal text, and dark accents take Not Quite White text.
 
@@ -28,12 +28,28 @@ Each of the 14 secondary and neutral colors is given to one of the 14 box famili
 
 Normal text is Coal, page backgrounds are Not Quite White, and the main structure is WVU Blue and Gold. Sidebar text, buttons, lists, notes, bibliography text, and the gray details hard-coded in Amurmaple also use named palette colors. Except for the inverted `solution` body, box bodies are Not Quite White. For the inline alert, Woodburn text is set on Wild Flour.
 
-These mappings are defined in `styles/beamercolorthemewvu.sty`. The palette gallery is kept in the optional `examples/brand-hierarchy.tex`, which `guide.tex` does not load.
+These mappings are defined in `styles/beamercolorthemewvu.sty`.
 
-Imported logo artwork keeps its original colors. QR codes keep pure white for their background and quiet zone, which a scanner needs. The tonal variation of the patterns comes from opacity applied to the approved base colors. These three cases are not covered by the text, box, and interface colors above.
+Imported logo artwork keeps its original colors. QR codes keep pure white for their background and quiet zone, which a scanner needs. The tonal variation of the pattern comes from opacity applied to the approved base colors. These three cases are not covered by the text, box, and interface colors above.
 
 Palette values are taken from the [WVU visual identity](https://scm.wvu.edu/brand/visual-identity/).
 
-Color names follow the [WVU Design System cheat sheet](https://designsystem.wvu.edu/utilities/cheat-sheet/), with `wvu-blue`, `wvu-gold`, and hyphenated secondary and neutral names under the `wvu-` prefix (such as `wvu-wild-flour` and `wvu-not-quite-white`). The earlier compact names are kept as aliases. WVU's official display labels for its artwork, such as Topo - Solid, Topo - Dashed, Topo - Morgantown, Corner Slashes, and POIs, are used as written. The template's LaTeX commands draw these assets and are not WVU website utility classes.
+Color names follow the [WVU Design System cheat sheet](https://designsystem.wvu.edu/utilities/cheat-sheet/), with `wvu-blue`, `wvu-gold`, and hyphenated secondary and neutral names under the `wvu-` prefix (such as `wvu-wild-flour` and `wvu-not-quite-white`). The earlier compact names are kept as aliases. WVU's official display labels for its artwork, such as Topo - Solid, Corner Slashes, and POIs, are used as written. The template's LaTeX commands draw these assets and are not WVU website utility classes.
 
-The RGB values are those of the SCM visual identity palette. The Design System pages give different values for Gold and Coal, and their printed Seneca Gray differs from their own CSS, so the SCM values are kept. The primary, secondary, and tertiary priorities in the gallery are local presentation choices. WVU's official palette groups are Primary, Secondary, and Neutral.
+The RGB values are those of the SCM visual identity palette. The Design System pages give different values for Gold and Coal, and their printed Seneca Gray differs from their own CSS, so the SCM values are kept. WVU's official palette groups are Primary, Secondary, and Neutral.
+
+## Artwork sources
+
+The pattern and the tags in `styles/` are prepared from artwork published by WVU:
+
+| Files | WVU source | Preparation |
+| --- | --- | --- |
+| `patterns/topo-white.svg` | [Topo - Solid](https://designsystem.wvu.edu/patterns/topo.svg), also in [WVU's design system repository](https://github.com/wvuweb/wvu-ds-v3-hugo/blob/f3c5a0fbea12a34ae0f2da6659c0ecc547f357b0/static/patterns/topo.svg) | Contours unchanged, in white |
+| `tags/slash-*.svg` | [Slashes](https://ccdam.wvu.edu/scm-main/Tags_Slashes.svg) | Cropped |
+| `tags/arrow-*.svg` | [Arrows](https://ccdam.wvu.edu/scm-main/Tags_Arrows.svg) | Cropped |
+| `tags/location-*.svg` | [Locations](https://ccdam.wvu.edu/scm-main/Tags_Locations.svg) | Cropped, with contrasting outlines and transparent centers |
+| `tags/poi-*.svg` | [POIs](https://ccdam.wvu.edu/scm-main/Tags_POIs.svg) | Cropped, with contrasting outlines and transparent centers |
+| `tags/corner-slash-*.svg` | [Corner Slashes](https://ccdam.wvu.edu/scm-main/Tags_CornerSlashes.svg) | Traced |
+
+All tags are recolored with the palette above: WVU Gold, WVU Blue, or Not Quite White with a Safety Blue outline.
+The published Corner Slashes file holds a pixel image. The corner slashes here are tracings of it, made for this template, and are not original WVU vectors.
