@@ -28,7 +28,7 @@ Each of the 14 secondary and neutral colors is given to one of the 14 box famili
 
 Normal text is Coal, page backgrounds are Not Quite White, and the main structure is WVU Blue and Gold. Sidebar text, buttons, lists, notes, bibliography text, and the gray details hard-coded in Amurmaple also use named palette colors. Except for the inverted `solution` body, box bodies are Not Quite White. For the inline alert, Woodburn text is set on Wild Flour.
 
-These mappings are defined in `styles/beamercolorthemewvu.sty`. The palette gallery is kept in the optional `examples/01-brand-hierarchy.tex`, which `guide.tex` does not load.
+These mappings are defined in `styles/beamercolorthemewvu.sty`. The palette gallery is kept in the optional `examples/brand-hierarchy.tex`, which `guide.tex` does not load.
 
 Imported logo artwork keeps its original colors. QR codes keep pure white for their background and quiet zone, which a scanner needs. The tonal variation of the patterns comes from opacity applied to the approved base colors. These three cases are not covered by the text, box, and interface colors above.
 
